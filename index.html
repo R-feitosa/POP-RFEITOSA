@@ -26,13 +26,16 @@ nav{background:var(--side);border-bottom:1px solid var(--line);padding:16px}
 @media(min-width:900px){nav{position:sticky;top:0;height:100vh;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line);padding:28px 18px}}
 .brand{font-weight:800;color:var(--ink);font-size:17px;line-height:1.2;margin:0 0 4px}
 .brand+p{margin:0 0 18px;color:var(--soft);font-size:14px;font-family:"Hanken Grotesk",sans-serif}
-.idx{display:flex;flex-wrap:wrap;gap:6px}
-@media(min-width:900px){.idx{flex-direction:column;gap:2px}}
-.idx a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
-.idx a i{width:4px;align-self:stretch;margin:10px 0;border-radius:2px;background:var(--c)}
-.idx a:hover{color:var(--ink);background:var(--bg)}
-.idx a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.idx a[aria-current=page]{color:var(--ink);background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.navhint{font-family:"Hanken Grotesk",sans-serif;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+@media(min-width:900px){.idx{grid-template-columns:minmax(0,1fr);gap:8px}}
+.idx a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:10px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--c);text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 1px 2px rgba(10,30,77,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.idx a::after{content:"›";margin-left:auto;font-size:20px;line-height:1;color:var(--soft);transition:transform .15s ease}
+.idx a:hover{border-color:var(--c);box-shadow:0 4px 12px rgba(10,30,77,.12);transform:translateY(-1px)}
+.idx a:hover::after{transform:translateX(3px);color:var(--c)}
+.idx a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.idx a[aria-current=page]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 12px rgba(10,30,77,.18)}
+.idx a[aria-current=page]::after{color:#fff}
 main{padding:clamp(24px,5vw,64px) max(5vw,16px) 80px;max-width:860px}
 .label{color:var(--sys);font-weight:700;font-size:14px}
 h1{font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin:6px 0 18px;font-weight:800;text-wrap:balance}
@@ -56,17 +59,21 @@ ol.steps li::marker{font-family:"Hanken Grotesk",sans-serif;font-weight:700;colo
 ul.plain{margin:0;padding-left:1.2em}
 ul.plain li{margin:0 0 8px}
 .note{border-left:3px solid var(--sys);padding:4px 0 4px 16px;margin:14px 0;color:var(--text)}
-.links{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
-.links a b{font-family:"Hanken Grotesk",sans-serif;font-size:18px;display:block}
-.links a:hover b{text-decoration:underline}
-.links a span{color:var(--soft)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:8px}
+.links a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;background:var(--bg);text-decoration:none;color:var(--text);box-shadow:0 1px 2px rgba(10,30,77,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.links a b{font-family:"Hanken Grotesk",sans-serif;font-size:18px;color:var(--ink)}
+.links a span{color:var(--soft);font-size:15px;line-height:1.5;flex:1}
+.links a em{font-style:normal;font-family:"Hanken Grotesk",sans-serif;font-weight:700;font-size:14px;color:var(--c)}
+.links a:hover{border-color:var(--c);box-shadow:0 6px 16px rgba(10,30,77,.12);transform:translateY(-2px)}
+.links a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .map{overflow-x:auto;margin:18px 0 6px}
 .map svg{display:block;width:100%;min-width:600px;height:auto}
 .map text{font-family:"Hanken Grotesk",sans-serif}
 .next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-family:"Hanken Grotesk",sans-serif}
-.next a{color:var(--ink);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
-.next a:hover{text-decoration:underline}
+.next a{color:var(--ink);font-weight:700;text-decoration:none;min-height:48px;display:flex;align-items:center;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:var(--side);transition:background .15s ease,border-color .15s ease}
+.next a:hover{border-color:var(--ink);background:var(--bg)}
+.next a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.idx a,.links a,.idx a::after{transition:none}.idx a:hover,.links a:hover{transform:none}}
 footer{margin-top:40px;color:var(--soft);font-size:14px;font-family:"Hanken Grotesk",sans-serif}
 </style>
 </head>
@@ -75,6 +82,7 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;font-family:"Hanken Grot
 <nav aria-label="Índice">
   <p class="brand">Manual dos Sistemas Atlas</p>
   <p>R. Feitosa Group · nov/2026</p>
+  <p class="navhint">Escolha um sistema</p>
   <div class="idx" id="idx"></div>
 </nav>
 <main id="view"></main>
@@ -224,7 +232,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
 const all = [{id:'inicio',name:'Apresentação',color:'#0a1e4d'}].concat(S);
 const idx = document.getElementById('idx');
-idx.innerHTML = all.map(s=>`<a href="#${s.id}" data-id="${s.id}" style="--c:${s.color}"><i></i>${esc(s.name)}</a>`).join('');
+idx.innerHTML = all.map(s=>`<a href="#${s.id}" data-id="${s.id}" style="--c:${s.color}">${esc(s.name)}</a>`).join('');
 
 const map = () => {
   const node = (x,y,id,name) => { const s=S.find(q=>q.id===id); const c=s?s.color:'#64748b';
@@ -248,7 +256,8 @@ const intro = () => `
 <div class="map">${map()}</div>
 <p style="color:var(--soft);font-size:15px;font-family:'Hanken Grotesk',sans-serif">As setas indicam para onde a informação vai. O Atlas Cash e o RF Ops têm bancos próprios.</p>
 <h2>Os sistemas</h2>
-<div class="links">${S.map(s=>`<a href="#${s.id}"><b style="color:${s.color}">${esc(s.name)}</b><span>${esc(s.short)}</span></a>`).join('')}</div>
+<p>Clique em um sistema para abrir o capítulo dele. O mesmo menu fica sempre à esquerda (no celular, no topo).</p>
+<div class="links">${S.map(s=>`<a href="#${s.id}" style="--c:${s.color}"><b>${esc(s.name)}</b><span>${esc(s.short)}</span><em>Abrir capítulo →</em></a>`).join('')}</div>
 <h2>Regras que valem para todos</h2>
 <ol class="steps" style="--sys:#0a1e4d">
 <li><b>Entrar pelo Hub.</b> O login do Hub abre os demais sistemas sem pedir nova senha. O Atlas Ponto é a exceção: entra-se por CPF no próprio aplicativo.</li>
