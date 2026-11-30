@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual dos Sistemas Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE documento de referência, calmo, para ler
+   IDEA manual interno impresso: índice à esquerda, um capítulo por sistema
+   PICTURE o próprio texto; um mapa simples de conexões só na apresentação
+   COLOUR branco, tinta azul-marinho RF, um fio de cor por sistema
+   TYPE Hanken Grotesk títulos + Source Serif 4 texto corrido
+   LAYOUT índice fixo à esquerda acima de 900px; no celular, índice em linha no topo */
+:root{color-scheme:light;--bg:#ffffff;--side:#f6f7fa;--ink:#0a1e4d;--text:#1f2a44;--soft:#5b6680;--line:#e3e7ef;--sys:#0a1e4d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1222;--side:#111a2e;--ink:#e6ebf7;--text:#d4dbea;--soft:#9aa6c2;--line:#25304a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1222;--side:#111a2e;--ink:#e6ebf7;--text:#d4dbea;--soft:#9aa6c2;--line:#25304a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--text);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,nav,.label,dt{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.shell{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.shell{grid-template-columns:260px minmax(0,1fr)}}
+nav{background:var(--side);border-bottom:1px solid var(--line);padding:16px}
+@media(min-width:900px){nav{position:sticky;top:0;height:100vh;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line);padding:28px 18px}}
+.brand{font-weight:800;color:var(--ink);font-size:17px;line-height:1.2;margin:0 0 4px}
+.brand+p{margin:0 0 18px;color:var(--soft);font-size:14px;font-family:"Hanken Grotesk",sans-serif}
+.idx{display:flex;flex-wrap:wrap;gap:6px}
+@media(min-width:900px){.idx{flex-direction:column;gap:2px}}
+.idx a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
+.idx a i{width:4px;align-self:stretch;margin:10px 0;border-radius:2px;background:var(--c)}
+.idx a:hover{color:var(--ink);background:var(--bg)}
+.idx a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.idx a[aria-current=page]{color:var(--ink);background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+main{padding:clamp(24px,5vw,64px) max(5vw,16px) 80px;max-width:860px}
+.label{color:var(--sys);font-weight:700;font-size:14px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin:6px 0 18px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;color:var(--ink);margin:44px 0 12px;font-weight:700;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:18px;color:var(--ink);margin:26px 0 8px;font-weight:700}
+.lead{font-size:20px;line-height:1.55;color:var(--ink);margin:0 0 8px}
+p{margin:0 0 14px}
+b{color:var(--ink);font-weight:600}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.82em;background:var(--side);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+dl.facts{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+dl.facts div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 20px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(min-width:600px){dl.facts div{grid-template-columns:170px minmax(0,1fr)}}
+dt{font-size:14px;font-weight:700;color:var(--soft);padding-top:3px}
+dd{margin:0}
+ul.screens{list-style:none;margin:0;padding:0}
+ul.screens li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.screens li b{font-family:"Hanken Grotesk",sans-serif;display:block}
+ol.steps{margin:0;padding-left:1.4em}
+ol.steps li{margin:0 0 8px;padding-left:4px}
+ol.steps li::marker{font-family:"Hanken Grotesk",sans-serif;font-weight:700;color:var(--sys)}
+ul.plain{margin:0;padding-left:1.2em}
+ul.plain li{margin:0 0 8px}
+.note{border-left:3px solid var(--sys);padding:4px 0 4px 16px;margin:14px 0;color:var(--text)}
+.links{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.links a b{font-family:"Hanken Grotesk",sans-serif;font-size:18px;display:block}
+.links a:hover b{text-decoration:underline}
+.links a span{color:var(--soft)}
+.map{overflow-x:auto;margin:18px 0 6px}
+.map svg{display:block;width:100%;min-width:600px;height:auto}
+.map text{font-family:"Hanken Grotesk",sans-serif}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-family:"Hanken Grotesk",sans-serif}
+.next a{color:var(--ink);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.next a:hover{text-decoration:underline}
+footer{margin-top:40px;color:var(--soft);font-size:14px;font-family:"Hanken Grotesk",sans-serif}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Índice">
+  <p class="brand">Manual dos Sistemas Atlas</p>
+  <p>R. Feitosa Group · nov/2026</p>
+  <div class="idx" id="idx"></div>
+</nav>
+<main id="view"></main>
+</div>
+<script>
+{
+const S = [
+{id:'hub',short:'Cadastro único de pessoas e empresas e porta de entrada para os demais sistemas.',name:'Atlas Hub',color:'#0f766e',
+what:'O Atlas Hub é a porta de entrada do ecossistema. Nele cada pessoa ou empresa do grupo é cadastrada uma única vez, com todos os papéis que exerce, e a partir dele a equipe abre os demais sistemas sem precisar de nova senha.',
+why:'Antes, cada sistema tinha o próprio cadastro de clientes, e a mesma empresa aparecia repetida com dados diferentes. O Hub resolve isso: é o cadastro oficial que o Consult, o RH, o Ponto e o Tributário leem.',
+facts:[['Endereço','hub.rfeitosa.com.br'],['Quem usa','Toda a equipe'],['Quando usar','Cadastrar pessoa ou empresa, acrescentar um papel, consultar a ficha completa de um cliente, abrir outro sistema, ver avisos dirigidos a você']],
+screens:[['Início','Atalhos para os sistemas que você tem permissão de usar e busca rápida (Ctrl+K).'],['Pessoas','Lista de todo o cadastro, com filtros por papel (lead, cliente, parceiro, fornecedor etc.) e o botão Nova pessoa.'],['Pessoa 360','A ficha completa: identidade, documentos, contatos, papéis vigentes e históricos, grupo econômico, tier e linha do tempo.'],['Consult, Connect, RF Ops e RH','Espelhos de leitura: mostram o que acontece com aquela pessoa em cada sistema. Nada se altera por aqui.'],['Sistemas','Catálogo de todos os sistemas do grupo, com acesso direto já logado.'],['Caixa de entrada','Avisos de outros sistemas em que você é o responsável.'],['Usuários','Diretório da equipe, só para consulta.']],
+papers:'Uma pessoa pode ter vários papéis ao mesmo tempo, cada um com data de início e de fim: Lead, Prospect, Cliente, Patrocinador, Parceiro, Órgão público, Fornecedor, Participante e Colaborador. O papel Cliente exige a modalidade (mensal ou avulso), e o tier (prata, ouro ou diamante) só existe para cliente mensal.',
+routines:[
+{h:'Cadastrar uma pessoa ou empresa',steps:['Em Pessoas, clicar em **Nova pessoa** e escolher pessoa física ou jurídica.','Digitar primeiro o **CPF ou CNPJ**. Se o sistema avisar que o documento já existe, não cadastrar de novo: abrir o cadastro existente e acrescentar o papel.','Com um CNPJ válido, o Hub consulta a base pública da Receita e preenche razão social, endereço e CNAE. O CEP completa o endereço. Conferir o que veio.','Completar os dados da empresa: porte, regime tributário, faturamento e número de funcionários, quando conhecidos.','Adicionar o papel. Para cliente, informar a modalidade e, se for mensal, o tier.','Vincular ao grupo econômico e registrar quem indicou, se houver.','Salvar. Se fechar a janela sem salvar, o Hub guarda um rascunho e oferece retomá-lo na próxima vez.'],note:'Colaborador não se cadastra no Hub. O papel nasce sozinho quando o Atlas RH conclui a admissão.'},
+{h:'Consultar um cliente',steps:['Buscar pelo nome ou documento em Pessoas, ou pela busca rápida.','Abrir a Pessoa 360 e conferir papéis, grupo e histórico.','Usar as abas de cada sistema para ver projetos, atendimentos ou vínculos. Para alterar algo, abrir o sistema de origem.']},
+{h:'Pedir acesso para alguém',steps:['O gestor da área pede ao P&D o acesso, informando nome, sistema e cargo (administrador, gestor ou consultor).','Na saída de um colaborador, o RH pede no mesmo dia a retirada de todos os acessos.']}],
+links:['Os demais sistemas leem o cadastro de pessoas do Hub.','O Atlas RH cria o papel de colaborador quando a admissão é concluída.','O Tributário, o CRM e o RH publicam avisos que chegam à Caixa de entrada.','RF Ops e Legal Ops abrem a partir do Hub por um acesso único seguro, mesmo estando em bancos separados.'],
+care:['Cadastro duplicado é o erro mais caro: sempre começar pelo documento.','Modalidade e tier errados afetam a cobrança e a cadência de entregas do cliente.','Acesso de quem saiu da empresa deve ser retirado no mesmo dia.'],
+tech:['Repositório `Rfeitosagroup/atlas-hub`, versão em produção na branch `developer`.','Banco ATLAS-INTEGRADO, schemas `hub` (pessoas, papéis, grupos) e `acessos` (permissões).','A sessão expira após 30 minutos sem uso.']},
+
+{id:'crm',short:'Funil comercial de todas as unidades; o ganho abre o processo no Vios.',name:'Atlas CRM',color:'#1e3a8a',
+what:'O Atlas CRM é o sistema comercial do grupo. Ele acompanha cada oportunidade de negócio desde o primeiro contato até o fechamento, em todas as unidades: R. Feitosa Advogados, Eco Soluções, Connect Valley, Connect Academy e Feitosa Imóveis.',
+why:'Além de organizar o funil de vendas, o CRM é o ponto de partida da operação jurídica: quando um negócio previdenciário ou trabalhista é marcado como ganho, robôs abrem o processo no Vios naquela mesma noite.',
+facts:[['Endereço','Pelo atalho do Hub (crm.rfeitosa.com.br ainda abre a versão anterior)'],['Quem usa','Comercial, laçadores e gestores das unidades'],['Quando usar','Registrar um lead, conduzir a negociação, fechar ou perder um negócio']],
+screens:[['Dashboard','Visão geral do funil e alertas.'],['Clientes','Lista de clientes e ficha de cada um, com contatos, produtos, relações e histórico.'],['Cliente Mensal','Grupos e clientes da carteira mensal.'],['Negociações','O funil em quadro (kanban), com filtro por unidade. Negócio aberto há mais de 15 dias aparece em alerta.'],['Calendário','Follow-ups, reuniões e a aba de e-mail marketing.'],['Inteligência Comercial','Análise da base, jornada do cliente e captação futura.'],['Produtos, Documentos e Relatórios','Catálogo por unidade, documentos dos negócios e relatórios comerciais.'],['Administração','Base de conhecimento, configurações, usuários e lixeira (registros excluídos podem ser restaurados).']],
+routines:[
+{h:'Abrir uma negociação',steps:['Confirmar que o cliente já existe no Hub. Se não existir, cadastrá-lo lá primeiro.','Em Negociações, criar o negócio com a unidade, o comprador, o pagador (se for outro) e os itens. O valor total é a soma dos itens.','Registrar no histórico cada contato importante.']},
+{h:'Conduzir o funil',p:'O negócio passa por Lead, Qualificação, Proposta, Negociação e Contrato assinado, ou vai para Perdido. O sistema só deixa avançar uma etapa por vez ou voltar uma; perder é possível em qualquer etapa. Negócio perdido pode ser reativado e volta para Lead.'},
+{h:'Marcar um negócio como ganho',steps:['Deixar no negócio a **nota 📌** mais recente com nome, CPF, contato, resumo do caso, laçador ou parceiro, tipo de benefício ou ação e escritório de atendimento. Em caso trabalhista, incluir o CNPJ do empregador.','Anexar o arquivo **.zip** com os documentos, cada um nomeado pelo tipo: contrato, procuração, comprovante de endereço, laudo, atestado, RG/CPF.','Clicar em **Ganho** e marcar os produtos fechados; o primeiro marcado é o produto principal.','Se o negócio for da Eco Soluções, escolher quem da equipe do Consult recebe o aviso e escrever uma observação. Histórico e anexos seguem junto.','Esperar a confirmação na tela. Sem ela, o ganho não foi gravado.'],note:'Às 23:59 do dia do ganho, os robôs leem a nota 📌 e o .zip e abrem o processo no Vios: o previdenciário cria tarefa para o dia seguinte; o trabalhista, para 15 dias depois. Ganho sem nota ou sem documentos sobe incompleto.'}],
+links:['Lê o cadastro de pessoas do Hub.','Ganhos previdenciários e trabalhistas viram processos no Vios pelos robôs noturnos.','Ganhos da Eco Soluções geram aviso no Consult 2.0.','O Atlas Cash recebe os ganhos como sugestão de receita (hoje a partir da versão antiga do CRM).'],
+care:['Nunca remarcar um ganho para “reenviar” ao Vios: o Vios não apaga processo, e a duplicata fica.','Os campos que os robôs leem são acordados com o escritório; mudanças passam pelo P&D.'],
+tech:['Repositório `Rfeitosagroup/crm-rfeitosa`, versão integrada na branch `developer`; a `main` é o CRM legado.','Robôs `vios_cadastro_processo.py` (previdenciário) e `vios_cadastro_trabalhista.py` (trabalhista), agendados para 23:59.']},
+
+{id:'consult',short:'Execução da consultoria ao cliente mensal em ciclos de 90 dias, com tarefas e evidências.',name:'Atlas Consult',color:'#0e7490',
+what:'O Atlas Consult é onde a consultoria ao cliente mensal acontece. Cada empresa do grupo do cliente trabalha em ciclos de 90 dias, cada ciclo é um projeto com subprojetos, tarefas e prazos, e cada entrega fecha com uma evidência.',
+why:'O Consult aplica a Metodologia RFG: os subprojetos vêm de modelos oficiais (trabalhista, tributário, contratos, societário e outros), já com tarefas, setor responsável, prazo e recorrência, ajustados ao regime e ao segmento da empresa.',
+facts:[['Endereço','atlas.rfeitosa.com.br'],['Quem usa','Consultores, NUJI, Eco Soluções, líderes técnicos e gestores'],['Quando usar','Diariamente, para executar tarefas; a cada reunião com cliente; no início e no fim de cada ciclo']],
+screens:[['Meu Dia','As tarefas do dia e as atrasadas de quem está logado.'],['Clientes e Grupos','Clientes e suas empresas (CNPJ e CNAE), lidos do cadastro do Hub.'],['Projetos e Modelos','Os ciclos de cada empresa e os modelos oficiais de subprojeto.'],['Tarefas','Plano de trabalho consolidado entre projetos.'],['Evidências e Calendário de evidências','O que já foi entregue por grupo e CNPJ, com as datas de cada plano (prata, ouro, diamante) e aviso 15 dias antes da reunião.'],['Consult 2.0','Lê o relatório da reunião com o cliente e sugere subprojetos e tarefas.'],['Reuniões','Reuniões gravadas no Tactiq; a ata vira lista de demandas.'],['Mensagens e Agenda','Conversa interna por cliente ou tarefa e calendário de prazos.'],['Diagnóstico prévio e Compliance Tributário','Auditoria inicial do cliente e histórico das análises do Tributário.'],['Consultor IA e Base de Conhecimento','Assistente jurídico com base de conhecimento por eixo.'],['Painel de execução, Saúde dos dados e Lixeira','Para gestores: atrasos por pessoa e cliente, qualidade do cadastro e projetos excluídos (restauráveis por 5 dias).']],
+routines:[
+{h:'Começar o dia',steps:['Abrir Meu Dia.','Ler Mensagens e notificações, onde chegam avisos de ganhos do CRM e de análises do Tributário.','Atualizar o status das tarefas trabalhadas e anexar o arquivo produzido na própria tarefa.']},
+{h:'Abrir o ciclo de uma empresa',steps:['Conferir no Hub se o cliente e as empresas do grupo estão cadastrados com regime e segmento.','Em Grupos, abrir o grupo e conferir as empresas.','Abrir o ciclo: o sistema cria o projeto de 90 dias. Incluir os subprojetos do escopo; cada um traz suas tarefas do modelo.','Tarefa que não combina com o regime da empresa entra com o aviso “Conferir”; empresa sem regime cadastrado gera o aviso “Cadastrar o regime”. Corrigir no Hub.']},
+{h:'Da reunião com o cliente às tarefas (Consult 2.0)',steps:['Antes da reunião, abrir o cliente no Consult 2.0 e usar as perguntas das fichas (5x2, distribuição de lucros e CBS). É possível baixar um modelo de relatório para preencher.','Depois da reunião, enviar o relatório. O sistema devolve os subprojetos recomendados, mostrando o trecho do relatório que justifica cada um, e o que não foi abordado.','Revisar: aprovar ou rejeitar cada subprojeto, incluir o que faltou e ajustar tarefas e prioridade.','Usar **Pré-visualizar** para ver tudo o que será criado sem gravar nada.','Clicar em **Concluir validação e criar no Consult**. Repetir não duplica.'],note:'A inteligência artificial só aponta fatos com trecho literal do relatório. A prioridade segue regras fixas da metodologia, e a decisão final é sempre de quem valida.'},
+{h:'Fechar o ciclo',steps:['Cada subprojeto termina com uma evidência: parecer, relatório, minuta ou ata, salvo e ligado à tarefa, aceito pelo líder técnico.','Conferir em Evidências o que falta por CNPJ e cobrar as pendências até 15 dias antes da reunião do plano.','Ao fim dos 90 dias, fechar o ciclo e abrir o próximo.']}],
+links:['Lê clientes, grupos e empresas do Hub.','Recebe do CRM o aviso de ganho da Eco Soluções.','Recebe do Tributário o aviso de cada análise concluída.','O Hub mostra os projetos do Consult na Pessoa 360.'],
+care:['O envio de e-mail pela tela hoje só registra, não dispara: avisar o cliente por outro canal.','Evitar nomes de pessoas nos relatórios enviados ao Consult 2.0; CPF, CNPJ, e-mail e telefone já são mascarados.'],
+tech:['Repositório `Rfeitosagroup/ATLAS_APP_RFEITOSA`, produção na branch `developer`. Banco ATLAS-INTEGRADO, schema `consult`.','A tela do Consult 2.0 vem do repositório `R-feitosa/consult2.0`; as regras ficam na função `consult20` do banco.']},
+
+{id:'rh',short:'Recrutamento, admissão, desempenho, treinamento, SST, folha e gestão do ponto.',name:'Atlas RH',color:'#7c3aed',
+what:'O Atlas RH cuida da vida do colaborador no grupo: da vaga à admissão, da avaliação de desempenho ao treinamento, da saúde e segurança do trabalho à folha, além da gestão do ponto.',
+why:'É no RH que nasce o colaborador. Quando a admissão é concluída, a pessoa ganha automaticamente o papel de colaborador no Hub e passa a poder usar o Atlas Ponto.',
+facts:[['Endereço','atlasrh.vercel.app'],['Quem usa','RH (administração), gestores de área e colaboradores (avaliações e PDI)'],['Quando usar','Abertura de vaga, admissão, férias e afastamentos, desligamento, fechamento do ponto, avaliações e eventos de SST']],
+screens:[['Recrutamento','Banco de questões, vagas, candidatos, workflows, ofertas, banco de talentos e análises.'],['Organização','Departamentos, cargos, colaboradores e férias.'],['Desempenho','Ciclos de avaliação, competências, Nine Box, Mapa DISC, Match de equipe e de setor, clima.'],['Treinamento','Programas, certificações, PDI e reuniões 1:1.'],['SST / eSocial','Exames ocupacionais, acidentes, EPIs e eventos do eSocial.'],['Ponto','Gestão de ponto, calendário, falta de horas, banco de horas, zeramento em massa, jornada de trabalho e assinatura de ponto.'],['Salários','Faixas, folha, horas extras, banco de horas e centros de custo.'],['Relatórios e Documentos','Headcount, turnover e indicadores; geração de documentos a partir de modelos, com histórico.'],['Configurações','Usuários, auditoria e ajuda.']],
+routines:[
+{h:'Da vaga à admissão',steps:['Em Recrutamento, criar a vaga com departamento e cargo. Testes vêm do banco de questões.','Os candidatos se inscrevem pela página pública de vagas. A análise por IA é apoio; a triagem é do RH e do gestor.','Conduzir o candidato pelas etapas do workflow e registrar a oferta.','Aceita a oferta, usar **Contratar** e depois **Admitir como colaborador**, informando filial, departamento e contrato.','Com o contrato ativo, o colaborador aparece no Hub. Pedir ao P&D o acesso ao Atlas Ponto.']},
+{h:'Movimentações e documentos',steps:['Manter departamentos, cargos e colaboradores em Organização; férias e afastamentos em Organização › Férias.','No desligamento, registrar a data e pedir no mesmo dia a retirada de todos os acessos.','Gerar contratos e termos em Documentos › Gerar Documento, a partir dos modelos.']},
+{h:'Gestão do ponto',steps:['Conferir diariamente as marcações da equipe e os alertas (fora do local, relógio do celular alterado, registro no fim de semana).','Analisar as justificativas que os colaboradores enviam pelo app e aprovar ou recusar. Marcação nunca é editada; o ajuste entra como lançamento novo.','Manter a jornada de trabalho e o calendário de feriados por filial.','No fechamento do mês, publicar os espelhos de ponto em Assinatura de Ponto, acompanhar assinaturas e contestações e registrar a contra-assinatura do RH.','O zeramento do banco de horas é feito só por administrador, na data combinada, e vale para a empresa inteira.']},
+{h:'Desempenho, treinamento e SST',steps:['Conduzir os ciclos de avaliação, o Nine Box, o Mapa DISC e a pesquisa de clima.','Registrar programas, certificações, PDI e reuniões 1:1.','Lançar exames, acidentes, EPIs e eventos do eSocial (S-2210, S-2220 e S-2240) dentro do prazo legal de cada um.']}],
+links:['Cria o papel de colaborador no Hub ao concluir a admissão.','Libera o colaborador para o Atlas Ponto e recebe dele as marcações, justificativas e assinaturas.','Folha aprovada é sugerida como despesa no Atlas Cash.'],
+care:['Salário, atestado e dados de saúde são restritos: dados de saúde só para administrador. Não exportar para fora do sistema.','Admitir antes do primeiro dia de trabalho, senão o colaborador não consegue bater o ponto.'],
+tech:['Repositório `R-feitosa/atlas-rh` (Next.js), produção na branch `developer`. Banco ATLAS-INTEGRADO, schema `rh`.']},
+
+{id:'ponto',short:'Aplicativo de registro de ponto dos colaboradores, no celular.',name:'Atlas Ponto',color:'#475569',
+what:'O Atlas Ponto é o aplicativo de registro de ponto dos colaboradores. Funciona no celular, como um app instalado na tela inicial, e registra a marcação com um toque, mesmo sem internet.',
+why:'Segue a Portaria MTE 671/2021 para o ponto eletrônico: a marcação nunca é bloqueada nem editada, cada uma tem número sequencial e hash de autenticidade, e qualquer correção é um pedido analisado pelo RH.',
+facts:[['Onde','App no celular (o endereço é informado pelo RH na admissão)'],['Quem usa','Todos os colaboradores com contrato ativo'],['Quando usar','Quatro vezes ao dia: entrada, saída para o almoço, retorno e saída; e uma vez por mês, para assinar o espelho']],
+screens:[['Início','O relógio e o botão Registrar Ponto. O app deduz sozinho se é entrada, intervalo, retorno ou saída.'],['Histórico','Marcações do mês, com a situação de cada uma.'],['Perfil','Dados do colaborador, pedido de inclusão de ponto esquecido, assinatura dos espelhos e preferências (modo escuro e instalação na tela inicial).']],
+routines:[
+{h:'Primeiro acesso',steps:['Entrar com **CPF e a senha provisória** recebida do RH; o app pede uma senha nova.','Em Perfil › Preferências, adicionar o app à tela inicial. No iPhone isso é necessário para receber lembretes.','Ativar as notificações.','Se esquecer a senha, usar **Esqueci minha senha** com o CPF.']},
+{h:'Bater o ponto',steps:['Tocar em **Registrar Ponto**.','Se o horário não combinar com a sequência do dia, o app pergunta, por exemplo, “Você está indo embora?”. Responder com a verdade: só o tipo muda, o horário é sempre o do momento.','A marcação fica gravada no aparelho na hora e sobe sozinha quando há internet.','Permitir a localização quando pedido. Ela não bloqueia o registro, mas fica disponível para o RH.','Em sábado e domingo o botão aparece fechado. Para trabalhar mesmo assim, tocar em **Preciso registrar mesmo assim** e escrever o motivo.']},
+{h:'Esqueci de bater o ponto',steps:['Em Perfil, abrir o pedido de ponto esquecido, escolher o motivo (esquecimento ou sistema fora do ar) e o horário.','A marcação só entra depois que o RH aprovar.']},
+{h:'Assinar o espelho do mês',steps:['Em Perfil › Assinatura de Documentos, abrir o espelho pendente.','Conferir as marcações; se estiver certo, assinar com o dedo (ou usar a assinatura salva), posicionar sobre a linha, informar a data e confirmar.','Se houver erro, **Contestar** explicando o motivo. O RH corrige e publica de novo.']}],
+links:['Lê a identidade do Hub e o contrato do Atlas RH: só quem tem contrato ativo consegue bater ponto.','Envia ao Atlas RH as marcações, justificativas e espelhos assinados.'],
+care:['Em celular compartilhado, sempre sair da conta.','Alterar a hora do celular não adianta: o servidor grava a própria hora e sinaliza a diferença ao RH.','Lembretes chegam só de segunda a sexta.'],
+tech:['Repositório `Rfeitosagroup/AtlasPonto` (aplicativo web instalável). Banco ATLAS-INTEGRADO, schema `ponto_atlas`, acessado só por funções seguras do banco.']},
+
+{id:'tributario',short:'Análise de NCM e da Reforma Tributária, auditores de PIS/Cofins e SPED, e escala 5x2.',name:'Atlas Tributário',color:'#9f1239',
+what:'O Atlas Tributário é a ferramenta do núcleo tributário para analisar a carteira de produtos dos clientes mensais e auditar escriturações fiscais.',
+why:'A partir da planilha de produtos do cliente, o sistema valida o NCM de cada item, estima a multa por erro de classificação e projeta a carga tributária da Reforma (IBS, CBS e IS) de 2025 a 2033. O resultado vira um relatório em PDF para o cliente.',
+facts:[['Endereço','Pelo atalho do Hub'],['Quem usa','Núcleo tributário; só administradores alteram configurações e alíquotas do IS'],['Quando usar','Quando o cliente envia a base de produtos, os XML de venda ou o SPED, ou quando o ciclo do Consult pede uma análise tributária']],
+screens:[['Dashboard e Clientes','Visão geral das análises e lista dos clientes mensais.'],['Análises','Análises de produtos por cliente: NCM, multa estimada e projeção da Reforma, com geração do PDF.'],['Auditor PIS/COFINS','Lê XML de notas e o SPED EFD-Contribuições e aponta produtos monofásicos ou de alíquota zero escriturados de forma errada, além da Redução Linear da LC 224/2025.'],['Auditor Estrategista','Análise de SPED (ECD, ECF e outros) com manual e exemplo próprios.'],['HV 5x2','A partir dos XML de venda e das fichas dos empregados, mostra os horários de pico, compara lojas e monta a escala 5x2.'],['Consulta por IA','Consulta de classificação de mercadorias com apoio de IA.'],['Configurações','Alíquotas e parâmetros, só para administradores.']],
+routines:[
+{h:'Fazer uma análise de produtos',steps:['Em Análises › Nova, escolher o cliente. Só aparecem clientes mensais ativos; se faltar algum, corrigir o papel no Hub.','Baixar a planilha modelo, preencher com a base do cliente (código, EAN, descrição e NCM) e enviar.','Conferir os parâmetros do cálculo: margem bruta, ICMS interno da UF e posição na cadeia.','Revisar o resultado: alertas, oportunidades, erros de NCM classificados de A a E, multa estimada e projeção da carga.','Gerar o PDF e registrar a entrega no Consult. A conclusão já aparece sozinha no histórico do cliente no Consult.']},
+{h:'Usar os auditores e o HV 5x2',steps:['Carregar os arquivos do cliente (XML, ZIP, pasta ou SPED) na ferramenta escolhida.','Revisar os apontamentos. Pareceres gerados com IA precisam de revisão de advogado antes do envio.','Exportar o resultado e salvar na pasta do cliente: essas ferramentas processam tudo no navegador e não guardam nada no sistema.']}],
+links:['Lê os clientes mensais do cadastro.','Avisa o Consult a cada análise concluída, atualizada ou excluída.'],
+care:['Resultado dos auditores e do HV 5x2 não fica salvo: exportar sempre.','Hoje existem duas versões do sistema (a antiga e a do banco integrado); confirmar com o P&D qual o atalho abre.'],
+tech:['Repositório `Rfeitosagroup/ATLAS_TRIB_RFEITOSA`: `main` no banco antigo e `developer` no banco integrado, onde está o HV 5x2.']},
+
+{id:'rfops',short:'Atendimento pelo WhatsApp, cadastro de processos e consultorias no Vios e gestão dos imóveis.',name:'RF Ops',color:'#b45309',
+what:'O RF Ops é o sistema de operação do dia a dia. Nele o CAC atende os clientes pelo WhatsApp, cadastra processos e consultorias que sobem para o Vios, e a Feitosa Imóveis controla manutenções, contratos e despesas dos imóveis.',
+why:'Junta num só lugar o atendimento (Atlas Chat), o cadastro jurídico B2B que antes era digitado à mão no Vios, e a gestão predial, com tarefas extraídas automaticamente das conversas.',
+facts:[['Endereço','gestao.rfeitosa.com.br, ou pelo atalho do Hub'],['Quem usa','CAC, Controladoria, Feitosa Imóveis e equipe de manutenção'],['Perfis','Administrador; atendente (tudo, menos administração); manutenção (tarefas, agenda, imóveis e chat)']],
+screens:[['Atlas Chat','Central de atendimento do WhatsApp: fila, conversas assumidas, tags, notas internas, respostas rápidas e transferência.'],['Processos','Cadastro de processos B2B que sobe para o Vios.'],['Consultorias','Cadastro de consultorias e projetos que sobe para o Vios.'],['Conferência','Revisão diária dos cadastros, restrita às pessoas autorizadas.'],['Dashboard','Visão do dia, com processos por grupo.'],['Outras telas (pelo endereço)','Metas, projetos e tarefas; revisão das tarefas sugeridas pela IA; Feitosa Imóveis; portal público de solicitações; operação e usuários.']],
+routines:[
+{h:'Atender no Atlas Chat',steps:['Abrir o Atlas Chat no início do expediente. Conversas novas entram na fila com o tempo de espera ao lado; passou de 15 minutos, fica vermelho.','Clicar em **Assumir**: a conversa passa a ser sua. Conversa de outra pessoa fica bloqueada para resposta.','Responder, usando respostas rápidas (digitar /), tags e notas internas, que o cliente não vê.','Se o assunto for de outra área, **Direcionar** para o setor ou a pessoa.','Resolvido, **Finalizar**. Se o cliente voltar a escrever, a conversa reabre sozinha.']},
+{h:'Cadastrar um processo ou consultoria',steps:['Em Processos (ou Consultorias), clicar em **Novo cadastro**.','Preencher cliente e grupo, ação, partes, justiça, jurisdição, comarca ou órgão, advogado responsável, departamento e objeto.','Escrever o comentário (o relato que vai para a ficha do Vios) e colar o link da conversa.','Clicar em **Confirmar no Vios** e acompanhar a situação: No Vios, Falta subir ou Falhou.','Para corrigir, abrir para editar. Nunca reenviar: reenviar cria outro processo no Vios.'],note:'A Controladoria confere todos os cadastros do dia anterior na tela Conferência e cria as tarefas iniciais no Vios.'},
+{h:'Revisar tarefas sugeridas pela IA',steps:['A cada 3 horas a IA lê as conversas e propõe tarefas. Grupos de WhatsApp só são lidos se o administrador ativar.','Em Revisão, aprovar a proposta (com responsável, projeto e prazo) ou descartar.']},
+{h:'Manutenção dos imóveis',steps:['Pedidos dos inquilinos chegam pelo portal público de solicitações ou são criados no quadro, com foto e áudio.','Atribuir ao funcionário, que recebe aviso no WhatsApp, e avançar o pedido: Entrada, Aguardando, Trabalhando, Entregue. O solicitante é avisado a cada mudança.']}],
+links:['Cadastros de processos e consultorias sobem para o Vios.','O Hub mostra um resumo do RF Ops na Pessoa 360 e abre o sistema com acesso único.'],
+care:['Reenviar um cadastro duplica o processo no Vios.','O RF Ops tem banco próprio, separado do banco integrado.'],
+tech:['Repositório `Rfeitosagroup/rf-ops`, produção na `main`. WhatsApp pela Z-API e extração de tarefas por IA (Groq).']},
+
+{id:'cash',short:'Financeiro do grupo, restrito aos sócios: lançamentos, conciliação, metas e DRE.',name:'Atlas Cash',color:'#15803d',
+what:'O Atlas Cash é o sistema financeiro do grupo, de acesso restrito aos sócios e ao financeiro. Reúne lançamentos de receitas e despesas por unidade de negócio, conciliação bancária, metas, DRE e relatórios gerenciais.',
+why:'Substitui o controle no Granatum, mas confere com ele todo mês: o fechamento só é aceito quando os valores do Cash batem com os do Granatum.',
+facts:[['Endereço','atlas-cash.vercel.app'],['Quem usa','Sócios e financeiro'],['Perfis','Administrador, financeiro, contabilidade, diretoria, gerente de unidade (só a própria) e leitura'],['Unidades','Grupo, RFA, Eco, Comercial, Academy, Valley e Imóveis']],
+screens:[['Visão Geral','Saldo, receitas, despesas, resultado e meta do período, com filtro por unidade.'],['Lançamentos','Receitas, despesas, transferências e estornos, com competência e data de caixa.'],['Caixa de Entrada','Sugestões automáticas: ganhos do CRM viram receita e folha aprovada no RH vira despesa.'],['Relatórios','DRE, receitas e despesas, centros de receita e custo, comparativo entre unidades, metas, headcount, folha sobre faturamento, inadimplência e fluxo de caixa projetado.'],['Planejamento e Metas por Setor','Metas mensais por unidade e centro.'],['Cadastros','Clientes, fornecedores, partes contrárias e parâmetros mensais.'],['Rotinas','Aprovação de despesas, conciliação bancária, agenda fiscal e exportação para o contador.'],['Importação','Granatum, NiBu e planilhas genéricas.'],['Calculadora Previdenciária','Cálculo de honorários previdenciários por cenário.']],
+routines:[
+{h:'No dia a dia',steps:['Abrir a Visão Geral.','Lançar as despesas com três dias de antecedência do vencimento, informando unidade, centro, conta, fornecedor e forma de pagamento.','Conferir a agenda fiscal.','Lançamento confirmado com erro é estornado, nunca apagado.']},
+{h:'Toda semana',steps:['Revisar a Caixa de Entrada e aprovar ou rejeitar cada sugestão. A aprovação semanal é da Tayse.','Aprovar as despesas pendentes (dois níveis).']},
+{h:'No fechamento do mês',steps:['Conciliar os bancos com o extrato.','Em Importar › Granatum, subir o arquivo do mês. O Cash refaz o mês e compara com o Granatum: só fechar quando o resultado for aprovado.','Gerar a exportação para o contador.','Atualizar as metas do mês seguinte e conferir a DRE.','Não lançar em mês já fechado.']}],
+links:['Recebe do CRM os ganhos como sugestão de receita e do RH a folha como sugestão de despesa.','Não está ligado ao cadastro do Hub e lê clientes e negócios da versão antiga do CRM, parada desde 23/09/2026.'],
+care:['Qualquer correção de dado financeiro exige cópia de segurança antes.','Os clientes e negócios novos do CRM integrado ainda não chegam ao Cash.'],
+tech:['Repositório `Rfeitosagroup/atlas-cash`, produção na `main`, com banco próprio e cópia de segurança diária.']}
+];
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const all = [{id:'inicio',name:'Apresentação',color:'#0a1e4d'}].concat(S);
+const idx = document.getElementById('idx');
+idx.innerHTML = all.map(s=>`<a href="#${s.id}" data-id="${s.id}" style="--c:${s.color}"><i></i>${esc(s.name)}</a>`).join('');
+
+const map = () => {
+  const node = (x,y,id,name) => { const s=S.find(q=>q.id===id); const c=s?s.color:'#64748b';
+    return `<g data-go="${id}" style="cursor:${s?'pointer':'default'}"><rect x="${x}" y="${y}" width="170" height="44" rx="8" style="fill:var(--bg);stroke:${c};stroke-width:1.5"/><text x="${x+85}" y="${y+27}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--ink)">${name}</text></g>`; };
+  const ar = d => `<path d="${d}" fill="none" stroke-width="1.4" style="stroke:var(--soft)" marker-end="url(#a)"/>`;
+  const lb = (x,y,t,a='middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="13" style="fill:var(--soft)">${t}</text>`;
+  return `<svg viewBox="0 0 760 330" role="img" aria-label="Como os sistemas se conectam"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--soft)"/></marker></defs>
+  ${ar('M295 52H190')}${ar('M465 52H570')}${ar('M105 30V10H655V30')}${ar('M105 74V138')}${ar('M105 274V182')}${ar('M380 138V74')}${ar('M380 182V230')}${ar('M655 138V74')}
+  ${lb(242,44,'cadastro')}${lb(517,44,'cadastro')}${lb(380,22,'ganho da Eco')}${lb(115,112,'ganho',`start`)}${lb(115,232,'cadastro',`start`)}${lb(390,112,'colaborador','start')}${lb(390,212,'contrato','start')}${lb(645,112,'análises','end')}
+  ${node(20,30,'crm','Atlas CRM')}${node(295,30,'hub','Atlas Hub')}${node(570,30,'consult','Atlas Consult')}
+  ${node(20,138,'vios','Vios')}${node(295,138,'rh','Atlas RH')}${node(570,138,'tributario','Atlas Tributário')}
+  ${node(20,274,'rfops','RF Ops')}${node(295,230,'ponto','Atlas Ponto')}${node(570,274,'cash','Atlas Cash')}
+  </svg>`;
+};
+
+const intro = () => `
+<span class="label">Apresentação</span>
+<h1>Os sistemas do Atlas Hub</h1>
+<p class="lead">Este manual descreve os oito sistemas que a equipe usa no dia a dia: o que cada um faz, quem usa, quais são as telas e como executar as rotinas principais.</p>
+<p>Tudo começa no Atlas Hub, onde pessoas e empresas são cadastradas uma única vez. Os outros sistemas leem esse cadastro e se comunicam entre si: o ganho de um negócio no CRM abre o processo no Vios, a admissão no RH libera o Atlas Ponto e cada análise do Tributário aparece no Consult.</p>
+<div class="map">${map()}</div>
+<p style="color:var(--soft);font-size:15px;font-family:'Hanken Grotesk',sans-serif">As setas indicam para onde a informação vai. O Atlas Cash e o RF Ops têm bancos próprios.</p>
+<h2>Os oito sistemas</h2>
+<div class="links">${S.map(s=>`<a href="#${s.id}"><b style="color:${s.color}">${esc(s.name)}</b><span>${esc(s.short)}</span></a>`).join('')}</div>
+<h2>Regras que valem para todos</h2>
+<ol class="steps" style="--sys:#0a1e4d">
+<li><b>Entrar pelo Hub.</b> O login do Hub abre os demais sistemas sem pedir nova senha. O Atlas Ponto é a exceção: entra-se por CPF no próprio aplicativo.</li>
+<li><b>Cadastrar primeiro no Hub</b>, sempre pelo CPF ou CNPJ. Se o documento já existir, acrescentar o papel ao cadastro existente.</li>
+<li><b>Pedir acesso ao P&amp;D</b>, informando nome, sistema e cargo (administrador, gestor ou consultor). Na saída de alguém, os acessos são retirados no mesmo dia.</li>
+<li><b>Reportar erros</b> dizendo o que fez, o que esperava, o que aconteceu e com print da tela. Nunca corrigir dado direto no banco.</li>
+<li><b>Proteger dados pessoais.</b> Informações de clientes e colaboradores ficam nos sistemas; não enviar CPF, salário ou dados de saúde por e-mail, WhatsApp ou pasta pessoal.</li>
+</ol>
+<h2>Cargos de acesso</h2>
+<dl class="facts">
+<div><dt>Administrador</dt><dd>Tudo no sistema, inclusive configurações, usuários e lixeira.</dd></div>
+<div><dt>Gestor</dt><dd>Opera e aprova na sua área e acompanha a equipe.</dd></div>
+<div><dt>Consultor</dt><dd>Opera os próprios registros. No Atlas Ponto, é o perfil do colaborador.</dd></div>
+</dl>
+<p style="margin-top:14px">O RF Ops e o Atlas Cash usam perfis próprios, descritos nos capítulos de cada um.</p>
+<footer>Conteúdo levantado a partir dos sistemas em produção em 30/11/2026.</footer>`;
+
+const chapter = s => {
+  const i = S.indexOf(s), prev = all[i], next = S[i+1];
+  return `
+<span class="label">Capítulo ${i+1} de ${S.length}</span>
+<h1>${esc(s.name)}</h1>
+<p class="lead">${md(s.what)}</p>
+<p>${md(s.why)}</p>
+<dl class="facts">${s.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${md(v)}</dd></div>`).join('')}</dl>
+<h2>Telas</h2>
+<ul class="screens">${s.screens.map(([k,v])=>`<li><b>${esc(k)}</b>${md(v)}</li>`).join('')}</ul>
+${s.papers?`<h2>Papéis de uma pessoa</h2><p>${md(s.papers)}</p>`:''}
+<h2>Como fazer</h2>
+${s.routines.map(r=>`<h3>${esc(r.h)}</h3>${r.p?`<p>${md(r.p)}</p>`:''}${r.steps?`<ol class="steps">${r.steps.map(t=>`<li>${md(t)}</li>`).join('')}</ol>`:''}${r.note?`<p class="note">${md(r.note)}</p>`:''}`).join('')}
+<h2>Ligação com os outros sistemas</h2>
+<ul class="plain">${s.links.map(t=>`<li>${md(t)}</li>`).join('')}</ul>
+<h2>Cuidados</h2>
+<ul class="plain">${s.care.map(t=>`<li>${md(t)}</li>`).join('')}</ul>
+<h2>Para o P&amp;D</h2>
+<ul class="plain" style="color:var(--soft);font-size:15px">${s.tech.map(t=>`<li>${md(t)}</li>`).join('')}</ul>
+<div class="next"><a href="#${prev.id}">← ${esc(prev.name)}</a>${next?`<a href="#${next.id}">${esc(next.name)} →</a>`:'<span></span>'}</div>`;
+};
+
+const view = document.getElementById('view');
+const show = () => {
+  const id = (location.hash||'').slice(1);
+  const s = S.find(q=>q.id===id);
+  const cur = s ? id : 'inicio';
+  view.style.setProperty('--sys', s ? s.color : '#0a1e4d');
+  view.innerHTML = s ? chapter(s) : intro();
+  for (const a of idx.querySelectorAll('a')) { if (a.dataset.id === cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }
+};
+view.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g && S.find(q=>q.id===g.dataset.go)) location.hash = g.dataset.go; });
+window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
+show();
+}
+</script>
+</body>
+</html>
