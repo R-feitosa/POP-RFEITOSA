@@ -188,7 +188,36 @@ routines:[
 {h:'No fechamento do mês',steps:['Conciliar os bancos com o extrato.','Em Importar › Granatum, subir o arquivo do mês. O Cash refaz o mês e compara com o Granatum: só fechar quando o resultado for aprovado.','Gerar a exportação para o contador.','Atualizar as metas do mês seguinte e conferir a DRE.','Não lançar em mês já fechado.']}],
 links:['Recebe do CRM os ganhos como sugestão de receita e do RH a folha como sugestão de despesa.','Não está ligado ao cadastro do Hub e lê clientes e negócios da versão antiga do CRM, parada desde 23/09/2026.'],
 care:['Qualquer correção de dado financeiro exige cópia de segurança antes.','Os clientes e negócios novos do CRM integrado ainda não chegam ao Cash.'],
-tech:['Repositório `Rfeitosagroup/atlas-cash`, produção na `main`, com banco próprio e cópia de segurança diária.']}
+tech:['Repositório `Rfeitosagroup/atlas-cash`, produção na `main`, com banco próprio e cópia de segurança diária.']},
+
+{id:'valley',short:'Plataforma do evento Connect Valley: app do participante, portal do patrocinador e painel da organização.',name:'Connect Valley',color:'#0369a1',
+what:'O Connect Valley é a plataforma do evento anual de empresários do grupo. Reúne o site e o aplicativo do participante (no navegador, no iPhone e no Android), o portal do patrocinador e o painel da organização.',
+why:'Concentra tudo o que acontece em torno do evento: inscrição e credenciamento por QR code, agenda das palestras, networking entre participantes, estandes e patrocinadores, banco de talentos e uma gamificação com ranking e votação de estandes.',
+facts:[['Endereço','connect-valley-app.vercel.app, e o aplicativo nas lojas para iPhone e Android'],['Quem usa','Participantes, patrocinadores e expositores, palestrantes, organização do evento e voluntários da portaria'],['Quando usar','Antes do evento (inscrições, patrocínios e estandes), durante (credenciamento, agenda, networking) e depois (avaliações e relatórios)']],
+screens:[['Área do participante','Início, Agenda e detalhes de cada palestra, Palestrantes, Patrocinadores, Mapa do evento, Networking (perfis e conversas), Check-in, Ranking, Vagas dos patrocinadores, Palestras silenciosas e Meu perfil.'],['Estandes','Pelo QR code de cada estande o participante registra a visita e vota no estande; isso conta pontos no ranking.'],['Portal do patrocinador','Meu estande, leitor de QR para registrar visitantes, lista de visitantes, avaliações, banco de talentos e candidatos, palestra do patrocinador, notificações e perfil da empresa.'],['Painel da organização','Dashboard, Operacional (credenciamento, fornecedores, palestrantes, participantes e patrocinadores), Cronograma, Participantes e Aprovados, Expositores, Estandes (mapa, gestão e QR codes), Convites, Pagamentos, Palco principal, Palestras silenciosas, Check-in, Avisos por push, Feedbacks, Reportes e Equipe.']],
+routines:[
+{h:'Participante',steps:['Criar a conta ou entrar e completar o perfil (foto, empresa e área de interesse ajudam no networking).','No dia, apresentar o QR code na entrada para o credenciamento.','Montar a própria agenda, conhecer palestrantes e patrocinadores e usar o Networking para conversar com outros participantes.','Visitar os estandes e escanear o QR code de cada um: a visita e o voto contam pontos no ranking.','Consultar as vagas abertas pelos patrocinadores, se tiver interesse.']},
+{h:'Patrocinador',steps:['Receber da organização o link de patrocínio, escolher a cota e o estande.','Completar o perfil da empresa e a página do estande no portal.','No evento, usar o leitor de QR para registrar quem visitou o estande.','Depois, consultar visitantes, avaliações e o banco de talentos.']},
+{h:'Organização do evento',steps:['Cadastrar patrocinadores, enviar convites e acompanhar pagamentos.','Distribuir e ajustar os estandes; trocas pedidas pelos patrocinadores passam por aprovação.','Montar o cronograma, o palco principal e as palestras silenciosas.','Aprovar participantes e preparar o credenciamento.','Durante o evento, enviar avisos pelo push e acompanhar check-ins; depois, ler feedbacks e reportes.']},
+{h:'Voluntário da portaria',p:'Quem trabalha na entrada recebe o cargo de portaria, que dá acesso só ao check-in. Assim o voluntário não vê nem altera patrocinadores, estandes ou o financeiro.'}],
+links:['As pessoas e empresas vêm do cadastro único do Hub, com os papéis de participante e patrocinador.','O Hub mostra a participação de cada pessoa no evento na aba Connect da Pessoa 360.','O acesso ao painel segue os cargos do Hub (administrador e gestor), mais o cargo próprio de portaria.'],
+care:['Os dados dos participantes (nome, e-mail, telefone, empresa) são pessoais: não exportar para fora do sistema sem necessidade.','Painel completo só para administradores e gestores; voluntários entram como portaria.','Trocas de estande devem ser aprovadas no painel, nunca combinadas por fora.'],
+tech:['Repositório `Rfeitosagroup/connect-valley-app` (Next.js 14, com apps iOS e Android pelo Capacitor), produção na `main`. Banco ATLAS-INTEGRADO.']},
+
+{id:'chamados',short:'Onde qualquer colaborador pede ajuda quando um sistema ou equipamento dá problema.',name:'Central de Chamados',color:'#212965',
+what:'A Central de Chamados é o canal oficial para pedir ajuda quando um sistema ou um equipamento dá problema. Qualquer colaborador abre um chamado em menos de um minuto, sem precisar de login, e o time de P&D e suporte assume e resolve.',
+why:'Pedido feito no WhatsApp se perde. Na Central, cada pedido recebe um número de protocolo, um responsável e prazos para ser assumido e resolvido, e quem abriu acompanha tudo pelo protocolo.',
+newcomer:'Se você acabou de chegar ao grupo, guarde três coisas: o endereço da Central (ou o botão Abrir chamado no topo do Hub e do CRM), o seu protocolo depois de abrir, e que problema de acesso a algum sistema também se resolve por aqui.',
+facts:[['Endereço','chamado-jdc5.vercel.app, ou o botão Abrir chamado no topo do Atlas Hub e do Atlas CRM'],['Quem usa','Todos os colaboradores (para abrir) e o time de P&D e suporte (para atender)'],['Quando usar','Erro ou tela travada em qualquer sistema; computador, impressora, e-mail ou senha com problema; pedido de acesso que não chegou']],
+screens:[['Abrir chamado','O formulário: setor, nome, cargo, onde está o problema, o que aconteceu, até 3 prints e a urgência.'],['Acompanhar','Consulta pelo protocolo: situação, responsável, prazos e uma conversa com quem está atendendo.'],['Área do time','Para o P&D e o suporte: painel da fila, indicadores e a gamificação do atendimento. Não é usada por quem abre chamados.']],
+routines:[
+{h:'Abrir um chamado',steps:['Abrir a Central no navegador ou clicar em **Abrir chamado** no Hub ou no CRM. Pelo botão, seu nome e setor já vêm preenchidos.','Informar setor, nome e cargo. O navegador lembra para a próxima vez.','Dizer onde está o problema: erro em sistema vai no bloco de cima; computador, impressora, e-mail ou senha vão em **Suporte técnico**. Na dúvida, escolher “Outro / não sei”.','Descrever o que aconteceu, onde e desde quando, e anexar até 3 prints (clicar, arrastar ou colar com Ctrl+V).','Escolher a urgência e enviar.','Anotar o **protocolo** (por exemplo, TI-0425). Os prazos para assumir e resolver aparecem na hora.']},
+{h:'Escolher a urgência certa',p:'**Meio urgente** é o padrão e serve para a maior parte dos casos. **Não urgente** é para melhoria ou algo que pode esperar alguns dias. **Urgente** é quando o problema atrapalha bastante o trabalho do dia. **Muito urgente** só quando você ou o setor está parado, ou quando há prazo de cliente, de processo ou de pagamento em risco. Quanto maior a urgência, menor o prazo do time, e o suporte técnico tem prazos mais curtos que o desenvolvimento.'},
+{h:'Acompanhar e conversar',steps:['Em **Acompanhar**, digitar o protocolo (pode ser só o número, como 425).','Ver a situação, quem assumiu e os prazos.','Se o time precisar de mais informação, a conversa aparece ali mesmo. Ela some 24 horas depois que o chamado é resolvido.']},
+{h:'Avaliar o atendimento',p:'Quando o chamado for resolvido, avaliar o atendimento. Leva cinco segundos e ajuda o time a melhorar.'}],
+links:['O botão Abrir chamado está no Atlas Hub e no Atlas CRM e já envia seu nome, setor e o sistema em que você estava.','Cada chamado assumido vira uma tarefa no Notion do P&D.'],
+care:['Um problema, um chamado: não juntar assuntos diferentes no mesmo pedido.','Não usar Muito urgente para furar a fila; ele dispara aviso imediato para o time.','Prints ajudam muito, mas não devem mostrar senha ou dado sensível de cliente.'],
+tech:['Repositório `R-feitosa/chamado`; a branch padrão `claude/intelligent-volta-xt92bs` é a que vai ao ar. Banco ATLAS-INTEGRADO, schema `chamados`.']}
 ];
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -214,18 +243,18 @@ const map = () => {
 const intro = () => `
 <span class="label">Apresentação</span>
 <h1>Os sistemas do Atlas Hub</h1>
-<p class="lead">Este manual descreve os oito sistemas que a equipe usa no dia a dia: o que cada um faz, quem usa, quais são as telas e como executar as rotinas principais.</p>
+<p class="lead">Este manual descreve os sistemas que a equipe usa no dia a dia: o que cada um faz, quem usa, quais são as telas e como executar as rotinas principais.</p>
 <p>Tudo começa no Atlas Hub, onde pessoas e empresas são cadastradas uma única vez. Os outros sistemas leem esse cadastro e se comunicam entre si: o ganho de um negócio no CRM abre o processo no Vios, a admissão no RH libera o Atlas Ponto e cada análise do Tributário aparece no Consult.</p>
 <div class="map">${map()}</div>
 <p style="color:var(--soft);font-size:15px;font-family:'Hanken Grotesk',sans-serif">As setas indicam para onde a informação vai. O Atlas Cash e o RF Ops têm bancos próprios.</p>
-<h2>Os oito sistemas</h2>
+<h2>Os sistemas</h2>
 <div class="links">${S.map(s=>`<a href="#${s.id}"><b style="color:${s.color}">${esc(s.name)}</b><span>${esc(s.short)}</span></a>`).join('')}</div>
 <h2>Regras que valem para todos</h2>
 <ol class="steps" style="--sys:#0a1e4d">
 <li><b>Entrar pelo Hub.</b> O login do Hub abre os demais sistemas sem pedir nova senha. O Atlas Ponto é a exceção: entra-se por CPF no próprio aplicativo.</li>
 <li><b>Cadastrar primeiro no Hub</b>, sempre pelo CPF ou CNPJ. Se o documento já existir, acrescentar o papel ao cadastro existente.</li>
 <li><b>Pedir acesso ao P&amp;D</b>, informando nome, sistema e cargo (administrador, gestor ou consultor). Na saída de alguém, os acessos são retirados no mesmo dia.</li>
-<li><b>Reportar erros</b> dizendo o que fez, o que esperava, o que aconteceu e com print da tela. Nunca corrigir dado direto no banco.</li>
+<li><b>Problema em algum sistema?</b> Abrir um chamado na Central de Chamados, dizendo o que fez, o que esperava, o que aconteceu e com print da tela. Nunca corrigir dado direto no banco.</li>
 <li><b>Proteger dados pessoais.</b> Informações de clientes e colaboradores ficam nos sistemas; não enviar CPF, salário ou dados de saúde por e-mail, WhatsApp ou pasta pessoal.</li>
 </ol>
 <h2>Cargos de acesso</h2>
@@ -244,6 +273,7 @@ const chapter = s => {
 <h1>${esc(s.name)}</h1>
 <p class="lead">${md(s.what)}</p>
 <p>${md(s.why)}</p>
+${s.newcomer?`<p class="note">${md(s.newcomer)}</p>`:''}
 <dl class="facts">${s.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${md(v)}</dd></div>`).join('')}</dl>
 <h2>Telas</h2>
 <ul class="screens">${s.screens.map(([k,v])=>`<li><b>${esc(k)}</b>${md(v)}</li>`).join('')}</ul>
