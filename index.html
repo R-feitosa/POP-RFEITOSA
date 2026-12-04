@@ -75,6 +75,7 @@ ul.plain li{margin:0 0 8px}
 .next a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.idx a,.links a,.idx a::after{transition:none}.idx a:hover,.links a:hover{transform:none}}
 footer{margin-top:40px;color:var(--soft);font-size:14px;font-family:"Hanken Grotesk",sans-serif}
+.video{margin:18px 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(10,30,77,.10)}.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff}
 </style>
 </head>
 <body>
@@ -273,6 +274,10 @@ const intro = () => `
 <span class="label">Apresentação</span>
 <h1>Os sistemas do Atlas Hub</h1>
 <p class="lead">Este manual descreve os sistemas que a equipe usa no dia a dia: o que cada um faz, quem usa, quais são as telas e como executar as rotinas principais.</p>
+<h2>Comece pelo vídeo</h2>
+<p>Em um minuto e meio, uma volta por todos os sistemas e pelos robôs da Vila dos Bots. Depois, abra o capítulo de cada um para o passo a passo.</p>
+<figure class="video"><video controls preload="metadata" playsinline poster="video/capa.jpg"><source src="video/manual-sistemas-atlas.mp4" type="video/mp4">Seu navegador não reproduz vídeo. <a href="video/manual-sistemas-atlas.mp4">Baixe o vídeo aqui.</a></video></figure>
+<h2>Como os sistemas se conversam</h2>
 <p>Tudo começa no Atlas Hub, onde pessoas e empresas são cadastradas uma única vez. Os outros sistemas leem esse cadastro e se comunicam entre si: o ganho de um negócio no CRM abre o processo no Vios, a admissão no RH libera o Atlas Ponto e cada análise do Tributário aparece no Consult.</p>
 <div class="map">${map()}</div>
 <p style="color:var(--soft);font-size:15px;font-family:'Hanken Grotesk',sans-serif">As setas indicam para onde a informação vai. O Atlas Cash e o RF Ops têm bancos próprios.</p>
