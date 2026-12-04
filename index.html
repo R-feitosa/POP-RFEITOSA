@@ -75,7 +75,7 @@ ul.plain li{margin:0 0 8px}
 .next a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.idx a,.links a,.idx a::after{transition:none}.idx a:hover,.links a:hover{transform:none}}
 footer{margin-top:40px;color:var(--soft);font-size:14px;font-family:"Hanken Grotesk",sans-serif}
-.video{margin:18px 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(10,30,77,.10)}.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff}
+.video{margin:18px 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(10,30,77,.10)}.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}.vids .video{margin:0}.video figcaption{padding:12px 16px 16px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;line-height:1.5;color:var(--soft)}.video figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff}
 </style>
 </head>
 <body>
@@ -146,7 +146,7 @@ links:['Cria o papel de colaborador no Hub ao concluir a admissão.','Libera o c
 care:['Salário, atestado e dados de saúde são restritos: dados de saúde só para administrador. Não exportar para fora do sistema.','Admitir antes do primeiro dia de trabalho, senão o colaborador não consegue bater o ponto.'],
 tech:['Repositório `R-feitosa/atlas-rh` (Next.js), produção na branch `developer`. Banco ATLAS-INTEGRADO, schema `rh`.']},
 
-{id:'ponto',short:'Aplicativo de registro de ponto dos colaboradores, no celular.',name:'Atlas Ponto',color:'#475569',
+{id:'ponto',videos:[{t:'Atlas Ponto em 20 segundos',f:'ponto-apresentacao',d:'Um toque e o ponto está batido, até sem internet. O registro sincroniza sozinho e não se apaga.'},{t:'Novo visual: Liquid Glass',f:'ponto-liquid-glass',d:'O app em vidro, no claro e no escuro. No fim de semana o botão vira cadeado e, no domingo à noite, chega um recado para a semana.'}],short:'Aplicativo de registro de ponto dos colaboradores, no celular.',name:'Atlas Ponto',color:'#475569',
 what:'O Atlas Ponto é o aplicativo de registro de ponto dos colaboradores. Funciona no celular, como um app instalado na tela inicial, e registra a marcação com um toque, mesmo sem internet.',
 why:'Segue a Portaria MTE 671/2021 para o ponto eletrônico: a marcação nunca é bloqueada nem editada, cada uma tem número sequencial e hash de autenticidade, e qualquer correção é um pedido analisado pelo RH.',
 facts:[['Onde','App no celular (o endereço é informado pelo RH na admissão)'],['Quem usa','Todos os colaboradores com contrato ativo'],['Quando usar','Quatro vezes ao dia: entrada, saída para o almoço, retorno e saída; e uma vez por mês, para assinar o espelho']],
@@ -172,7 +172,7 @@ links:['Lê os clientes mensais do cadastro.','Avisa o Consult a cada análise c
 care:['Resultado dos auditores e do HV 5x2 não fica salvo: exportar sempre.','Hoje existem duas versões do sistema (a antiga e a do banco integrado); confirmar com o P&D qual o atalho abre.'],
 tech:['Repositório `Rfeitosagroup/ATLAS_TRIB_RFEITOSA`: `main` no banco antigo e `developer` no banco integrado, onde está o HV 5x2.']},
 
-{id:'rfops',short:'Atendimento pelo WhatsApp, cadastro de processos e consultorias no Vios e gestão dos imóveis.',name:'RF Ops',color:'#b45309',
+{id:'rfops',videos:[{t:'RF Ops em 20 segundos',f:'rfops-apresentacao',d:'Um clique sobe o processo para o Vios, outro registra quem conferiu, e comarca nova se cadastra sem sair do sistema.'}],short:'Atendimento pelo WhatsApp, cadastro de processos e consultorias no Vios e gestão dos imóveis.',name:'RF Ops',color:'#b45309',
 what:'O RF Ops é o sistema de operação do dia a dia. Nele o CAC atende os clientes pelo WhatsApp, cadastra processos e consultorias que sobem para o Vios, e a Feitosa Imóveis controla manutenções, contratos e despesas dos imóveis.',
 why:'Junta num só lugar o atendimento (Atlas Chat), o cadastro jurídico B2B que antes era digitado à mão no Vios, e a gestão predial, com tarefas extraídas automaticamente das conversas.',
 facts:[['Endereço','gestao.rfeitosa.com.br, ou pelo atalho do Hub'],['Quem usa','CAC, Controladoria, Feitosa Imóveis e equipe de manutenção'],['Perfis','Administrador; atendente (tudo, menos administração); manutenção (tarefas, agenda, imóveis e chat)']],
@@ -199,7 +199,7 @@ links:['Recebe do CRM os ganhos como sugestão de receita e do RH a folha como s
 care:['Qualquer correção de dado financeiro exige cópia de segurança antes.','Os clientes e negócios novos do CRM integrado ainda não chegam ao Cash.'],
 tech:['Repositório `Rfeitosagroup/atlas-cash`, produção na `main`, com banco próprio e cópia de segurança diária.']},
 
-{id:'valley',short:'Plataforma do evento Connect Valley: app do participante, portal do patrocinador e painel da organização.',name:'Connect Valley',color:'#0369a1',
+{id:'valley',videos:[{t:'Portal do Expositor',f:'valley-expositor',d:'Visto pelo expositor do evento: crachá bipado vira lead, currículos caem no banco de talentos da empresa e o estande disputa o ranking.'}],short:'Plataforma do evento Connect Valley: app do participante, portal do patrocinador e painel da organização.',name:'Connect Valley',color:'#0369a1',
 what:'O Connect Valley é a plataforma do evento anual de empresários do grupo. Reúne o site e o aplicativo do participante (no navegador, no iPhone e no Android), o portal do patrocinador e o painel da organização.',
 why:'Concentra tudo o que acontece em torno do evento: inscrição e credenciamento por QR code, agenda das palestras, networking entre participantes, estandes e patrocinadores, banco de talentos e uma gamificação com ranking e votação de estandes.',
 facts:[['Endereço','connect-valley-app.vercel.app, e o aplicativo nas lojas para iPhone e Android'],['Quem usa','Participantes, patrocinadores e expositores, palestrantes, organização do evento e voluntários da portaria'],['Quando usar','Antes do evento (inscrições, patrocínios e estandes), durante (credenciamento, agenda, networking) e depois (avaliações e relatórios)']],
@@ -213,7 +213,7 @@ links:['As pessoas e empresas vêm do cadastro único do Hub, com os papéis de 
 care:['Os dados dos participantes (nome, e-mail, telefone, empresa) são pessoais: não exportar para fora do sistema sem necessidade.','Painel completo só para administradores e gestores; voluntários entram como portaria.','Trocas de estande devem ser aprovadas no painel, nunca combinadas por fora.'],
 tech:['Repositório `Rfeitosagroup/connect-valley-app` (Next.js 14, com apps iOS e Android pelo Capacitor), produção na `main`. Banco ATLAS-INTEGRADO.']},
 
-{id:'chamados',short:'Onde qualquer colaborador pede ajuda quando um sistema ou equipamento dá problema.',name:'Central de Chamados',color:'#212965',
+{id:'chamados',videos:[{t:'Como abrir um chamado (tutorial)',f:'chamados-tutorial',d:'Passo a passo de 1 minuto e meio: setor e nome, onde está o problema, o que aconteceu com print, a urgência certa, o protocolo e como acompanhar.'},{t:'Central de Chamados em 20 segundos',f:'chamados-apresentacao',d:'Abre sem login em menos de 1 minuto, sai com protocolo e prazos, o time assume e tudo aparece no Notion.'}],short:'Onde qualquer colaborador pede ajuda quando um sistema ou equipamento dá problema.',name:'Central de Chamados',color:'#212965',
 what:'A Central de Chamados é o canal oficial para pedir ajuda quando um sistema ou um equipamento dá problema. Qualquer colaborador abre um chamado em menos de um minuto, sem precisar de login, e o time de P&D e suporte assume e resolve.',
 why:'Pedido feito no WhatsApp se perde. Na Central, cada pedido recebe um número de protocolo, um responsável e prazos para ser assumido e resolvido, e quem abriu acompanha tudo pelo protocolo.',
 newcomer:'Se você acabou de chegar ao grupo, guarde três coisas: o endereço da Central (ou o botão Abrir chamado no topo do Hub e do CRM), o seu protocolo depois de abrir, e que problema de acesso a algum sistema também se resolve por aqui.',
@@ -310,6 +310,7 @@ const chapter = s => {
 <p>${md(s.why)}</p>
 ${s.newcomer?`<p class="note">${md(s.newcomer)}</p>`:''}
 <dl class="facts">${s.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${md(v)}</dd></div>`).join('')}</dl>
+${s.videos?`<h2>${s.videos.length>1?'Vídeos':'Vídeo'}</h2><div class="vids">${s.videos.map(v=>`<figure class="video"><video controls preload="none" playsinline poster="video/${v.f}.jpg"><source src="video/${v.f}.mp4" type="video/mp4"><a href="video/${v.f}.mp4">Baixar o vídeo</a></video><figcaption><b>${esc(v.t)}</b>${esc(v.d)}</figcaption></figure>`).join('')}</div>`:''}
 <h2>${esc(s.screensTitle||'Telas')}</h2>
 <ul class="screens">${s.screens.map(([k,v])=>`<li><b>${esc(k)}</b>${md(v)}</li>`).join('')}</ul>
 ${s.papers?`<h2>Papéis de uma pessoa</h2><p>${md(s.papers)}</p>`:''}
